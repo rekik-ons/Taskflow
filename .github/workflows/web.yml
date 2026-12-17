@@ -1,0 +1,25 @@
+name: Taskly Web
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter test
+      - run: node tool/browser_check.cjs
+      - run: node tool/offline_check.cjs
+      - run: bash tool/build_web.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: taskly-web
+          path: build/web
+          if-no-files-found: error

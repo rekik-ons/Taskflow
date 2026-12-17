@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#7C5CFC">
+  <title>Taskly</title>
+</head>
+<body>
+<style>
+body{margin:0;background:#f7f5fa;color:#251e42;font:16px system-ui}
+#loading{margin:10vh auto;max-width:580px;padding:24px}
+#loading div{border-radius:22px;height:76px;margin:16px 0;background:#e9e5f6;animation:pulse 1.2s ease-in-out infinite alternate}
+#loading div:first-of-type{height:160px}
+@keyframes pulse{to{opacity:.45}}
+@media(prefers-reduced-motion:reduce){#loading div{animation:none}}
+@media(prefers-color-scheme:dark){body{background:#0e1224;color:white}#loading div{background:#222844}}
+</style>
+<section id="loading" role="status"><h1>Taskly</h1>Opening your workspace…<div></div><div></div><div></div></section>
+<script>
+  if (window.addEventListener) window.addEventListener('flutter-first-frame', () => document.querySelector('#loading')?.remove(), {once:true});
+  window.tasklyRequest = async () => {
+    if (!window.isSecureContext || !('Notification' in window)) return false;
+    return (await Notification.requestPermission()) === 'granted';
+  };
+  window.tasklyNotify = (title, body, tag) => {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+    const item = new Notification(title, {body, tag});
+    item.onclick = () => { window.focus(); item.close(); };
+    return true;
+  };
+</script>
+<script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

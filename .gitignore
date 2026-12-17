@@ -1,0 +1,16 @@
+.dart_tool/
+.packages
+.flutter-plugins*
+build/
+.vercel/
+.env*
+.idea/
+.vscode/
+android/local.properties
+android/.gradle/
+android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+*.jks
+*.keystore
+*.hive
+taskly-*.json
+*.zip
